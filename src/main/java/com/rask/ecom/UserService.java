@@ -1,5 +1,6 @@
 package com.rask.ecom;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -7,24 +8,32 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
-    private List<User> userList = new ArrayList<>();
-    private Long nextId = 1L;
+    private final UserRepository userRepo;
+
+   // private List<User> userList = new ArrayList<>();
+   // private Long nextId = 1L;
+
+//    public UserService(UserRepository userRepo) {
+//        this.userRepo = userRepo;
+//    }
 
     public List<User> fetchAllUsers(){
 
-        return userList;
+        return userRepo.findAll();
     }
 
     public void addUser(User user){
-        user.setId(nextId++);
-          userList.add(user);
+       // user.setId(nextId++);
+          userRepo.save(user);
 
     }
 
     public Optional<User> fetchUser(Long id) {
 
+        return userRepo.findById(id);
 //        for(User user: userList){
 //
 //            if(user.getId().equals(id))
@@ -32,19 +41,18 @@ public class UserService {
 //        }
 //        return null;
 
-        return userList
-                .stream()
-                .filter(user -> user.getId().equals(id)).findFirst();
+//        return userList
+//                .stream()
+//                .filter(user -> user.getId().equals(id)).findFirst();
     }
 
     public boolean updateUser(Long id, User updatedUser){
 
-        return userList.stream()
-                .filter(user-> user.getId().equals(id))
-                .findFirst()
+        return userRepo.findById(id)
                 .map(existingUser -> {
                     existingUser.setFirstName(updatedUser.getFirstName());
                     existingUser.setLastName(updatedUser.getLastName());
+                    userRepo.save(existingUser);
                     return true;
                 }).orElse(false);
 

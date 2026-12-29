@@ -1,5 +1,7 @@
 package com.rask.ecom.controller;
 
+import com.rask.ecom.dto.ProductRequest;
+import com.rask.ecom.dto.ProductResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

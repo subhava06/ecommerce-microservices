@@ -1,5 +1,6 @@
 package com.rask.ecom.controller;
 
+import com.rask.ecom.dto.UserResponse;
 import com.rask.ecom.model.User;
 import com.rask.ecom.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +20,7 @@ public class UserController {
    private final UserService userService;
   @GetMapping
    // @RequestMapping(value = "/api/users" , method = GET)
-    public ResponseEntity<List<User>> getAllUsers(){
+    public ResponseEntity<List<UserResponse>> getAllUsers(){
 
         return new ResponseEntity<>(userService.fetchAllUsers(),HttpStatus.OK);
         //return ResponseEntity.ok(userService.fetchAllUsers());

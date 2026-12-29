@@ -1,14 +1,13 @@
-package com.rask.ecom;
+package com.rask.ecom.controller;
 
+import com.rask.ecom.model.User;
+import com.rask.ecom.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
-
-import static org.springframework.web.bind.annotation.RequestMethod.GET;
 
 @RestController
 @RequiredArgsConstructor

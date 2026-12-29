@@ -1,9 +1,9 @@
 package com.rask.ecom;
 
+import com.rask.ecom.model.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

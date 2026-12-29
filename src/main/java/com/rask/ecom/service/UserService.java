@@ -62,9 +62,10 @@ public class UserService {
 return response;
     }
 
-    public Optional<User> fetchUser(Long id) {
+    public Optional<UserResponse> fetchUser(Long id) {
 
-        return userRepo.findById(id);
+        return userRepo.findById(id)
+                .map(this:: mapToUserResponse);
 //        for(User user: userList){
 //
 //            if(user.getId().equals(id))

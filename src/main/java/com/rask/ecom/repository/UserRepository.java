@@ -1,4 +1,4 @@
-package com.rask.ecom;
+package com.rask.ecom.repository;
 
 import com.rask.ecom.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;

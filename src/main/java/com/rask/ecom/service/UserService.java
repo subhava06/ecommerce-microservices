@@ -1,5 +1,6 @@
-package com.rask.ecom;
+package com.rask.ecom.service;
 
+import com.rask.ecom.repository.UserRepository;
 import com.rask.ecom.model.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

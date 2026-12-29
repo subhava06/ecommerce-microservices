@@ -1,7 +1,7 @@
 package com.rask.ecom.controller;
 
 import com.rask.ecom.model.User;
-import com.rask.ecom.UserService;
+import com.rask.ecom.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

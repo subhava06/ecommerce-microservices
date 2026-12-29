@@ -1,7 +1,7 @@
 package com.rask.ecom.controller;
 
+import com.rask.ecom.dto.UserRequest;
 import com.rask.ecom.dto.UserResponse;
-import com.rask.ecom.model.User;
 import com.rask.ecom.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -41,16 +41,16 @@ public class UserController {
 
 
     @PostMapping
-    public ResponseEntity<String> createUser(@RequestBody User user){
-        userService.addUser(user);
+    public ResponseEntity<String> createUser(@RequestBody UserRequest userRequest){
+        userService.addUser(userRequest);
         return ResponseEntity.ok("User added successfully ") ;
     }
 
     @PutMapping(path = "/{id}")
     public ResponseEntity<String> updateUser(@PathVariable Long id,
-            @RequestBody User updatedUser){
+            @RequestBody UserRequest updatedUserRequest){
 
-            boolean updated = userService.updateUser(id, updatedUser);
+            boolean updated = userService.updateUser(id, updatedUserRequest);
 
             if(updated)
                 return ResponseEntity.ok("User updated successfully!");

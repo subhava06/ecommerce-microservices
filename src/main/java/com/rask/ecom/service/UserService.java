@@ -1,7 +1,9 @@
 package com.rask.ecom.service;
 
 import com.rask.ecom.dto.AddressDTO;
+import com.rask.ecom.dto.UserRequest;
 import com.rask.ecom.dto.UserResponse;
+import com.rask.ecom.model.Address;
 import com.rask.ecom.repository.UserRepository;
 import com.rask.ecom.model.User;
 import lombok.RequiredArgsConstructor;
@@ -31,10 +33,31 @@ public class UserService {
                 .collect(Collectors.toList());
     }
 
-    public void addUser(User user){
+    public void addUser(UserRequest userRequest){
        // user.setId(nextId++);
+        User user = new User();
+        updateUserFromRequest(user, userRequest);
+
           userRepo.save(user);
 
+    }
+
+    private void updateUserFromRequest(User user, UserRequest userRequest) {
+
+        user.setFirstName(userRequest.getFirstName());
+        user.setLastName(userRequest.getLastName());
+        user.setEmail(userRequest.getEmail());
+        user.setPhone(userRequest.getPhone());
+
+        if(userRequest.getAddress() != null){
+            Address address = new Address();
+            address.setStreet(userRequest.getAddress().getStreet());
+            address.setCity(userRequest.getAddress().getCity());
+            address.setState(userRequest.getAddress().getState());
+            address.setZipcode(userRequest.getAddress().getZipcode());
+            address.setCountry(userRequest.getAddress().getCountry());
+            user.setAddress(address);
+        }
     }
 
     private UserResponse mapToUserResponse(User user){
@@ -78,12 +101,11 @@ return response;
 //                .filter(user -> user.getId().equals(id)).findFirst();
     }
 
-    public boolean updateUser(Long id, User updatedUser){
+    public boolean updateUser(Long id, UserRequest updatedUserRequest){
 
         return userRepo.findById(id)
                 .map(existingUser -> {
-                    existingUser.setFirstName(updatedUser.getFirstName());
-                    existingUser.setLastName(updatedUser.getLastName());
+                    updateUserFromRequest(existingUser, updatedUserRequest);
                     userRepo.save(existingUser);
                     return true;
                 }).orElse(false);
